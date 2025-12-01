@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: emproservis_credito_system
+    ports:
+      - "${PORT:-5001}:5001"
+    environment:
+      - GROK_API_KEY=${GROK_API_KEY}
+      - GROK_MODEL=${GROK_MODEL:-grok-2-1212}
+      - MAX_CHARS_PER_BATCH=${MAX_CHARS_PER_BATCH:-80000}
+      - FILES_PER_BATCH_DIVISOR=${FILES_PER_BATCH_DIVISOR:-4}
+      - API_TIMEOUT=${API_TIMEOUT:-300}
+      - DEBUG=${DEBUG:-False}
+      - HOST=0.0.0.0
+      - PORT=5001
+    volumes:
+      - ./uploads:/app/uploads
+      - ./outputs:/app/outputs
+      - ./temp:/app/temp
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

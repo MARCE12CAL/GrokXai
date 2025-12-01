@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Crédito C26 - EMPROSERVIS</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema Crédito C26</h1>
+            <p>Extracción Automatizada de Datos | 88 Campos Normalizados</p>
+            <button onclick="abrirEditorPrompt()" class="btn-secondary">Configurar Prompt</button>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2><span class="step-number">1</span> Configurar Carpetas</h2>
+                <p class="help-text">Ingresa las rutas donde están los archivos Excel de crédito</p>
+                <textarea id="carpetas" placeholder="C:\Creditos\Informes&#10;D:\EMPROSERVIS\Excel"></textarea>
+                <button onclick="crearCSV()">Escanear Archivos</button>
+                <div id="msg1" class="message"></div>
+            </div>
+
+            <div class="section">
+                <h2><span class="step-number">2</span> Procesar con Grok AI</h2>
+                <p class="help-text">Procesamiento automático con 88 campos normalizados</p>
+                <button onclick="procesar()" id="btnProcesar">Iniciar Extracción</button>
+                <div class="progress-container" id="progressContainer" style="display: none;">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressBar">0%</div>
+                    </div>
+                    <div class="status" id="statusMsg"></div>
+                </div>
+                <div id="msg2" class="message"></div>
+            </div>
+
+            <div class="section">
+                <h2><span class="step-number">3</span> Descargar Resultados</h2>
+                <p class="help-text">Archivos procesados listos para importar</p>
+                <button onclick="listarArchivos()">Ver Archivos</button>
+                <button onclick="unificarTodos()" class="btn-unificar">Unificar Todo</button>
+                <div class="archivos-lista" id="archivosLista"></div>
+                <div id="msg3" class="message"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Prompt -->
+    <div id="modalPrompt" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Configuración del Prompt</h2>
+                <span class="close" onclick="cerrarEditorPrompt()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p class="help-text">Personaliza las reglas de extracción de datos:</p>
+                <textarea id="promptEditor" rows="20"></textarea>
+                <div class="modal-buttons">
+                    <button onclick="guardarPrompt()" class="btn-primary">Guardar</button>
+                    <button onclick="restaurarPromptDefault()" class="btn-secondary">Restaurar</button>
+                    <button onclick="cerrarEditorPrompt()" class="btn-cancel">Cancelar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# Environment variables
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# Data folders
+uploads/
+outputs/
+temp/
+*.csv
+
+# Configuration files
+current_prompt.txt
+config.json
+
+# System files
+.DS_Store
+Thumbs.db
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+```
+current_prompt.txt
+config.json
+__pycache__
+*.pyc
+.git
+.env
